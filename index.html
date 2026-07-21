@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кредитная ловушка · выбери ответ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f7fc 0%, #e9edf4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .card {
+            max-width: 880px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 2.2rem 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.35),
+                        0 4px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-weight: 500;
+            font-size: 1.8rem;
+            letter-spacing: -0.3px;
+            color: #0b1e33;
+            margin-bottom: 0.25rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #3a4f66;
+            margin-bottom: 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #dce3ef;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e3857;
+            letter-spacing: 0.3px;
+        }
+
+        .report {
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 1.5rem 1.8rem;
+            margin: 1.5rem 0 2rem 0;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .report h3 {
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.2px;
+            color: #1a3049;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .report-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .report-grid .item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #d9e1ec;
+            padding: 0.4rem 0;
+            align-items: center;
+        }
+
+        .report-grid .item:last-child {
+            border-bottom: none;
+        }
+
+        .report-grid .label {
+            color: #3b5370;
+        }
+
+        .report-grid .value {
+            font-weight: 500;
+            color: #0a1f34;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .value.negative {
+            color: #b13e4b;
+        }
+
+        .report .footnote {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #4d6a86;
+            background: #f0f4fc;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .dialog {
+            margin: 1.8rem 0 1.2rem 0;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 42px;
+            background: #d0dbe9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            color: #1a2f47;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            text-align: center;
+            line-height: 1.2;
+            padding: 0 0.2rem;
+        }
+
+        .avatar.ceo {
+            background: #c6d4e8;
+        }
+
+        .avatar.accountant {
+            background: #d1dfef;
+        }
+
+        .bubble {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 0.9rem 1.3rem;
+            border-radius: 20px 20px 20px 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255,255,255,0.5);
+            flex: 1;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            color: #142c44;
+        }
+
+        .bubble strong {
+            font-weight: 600;
+            color: #0b253e;
+        }
+
+        .message.accountant .bubble {
+            border-radius: 20px 20px 6px 20px;
+            background: #e6edf9dd;
+            border-color: #cddef2;
+        }
+
+        .choice-area {
+            margin: 1.5rem 0 1rem 0;
+            padding: 1.2rem 1.5rem;
+            background: #f0f5fe;
+            border-radius: 24px;
+            border: 1px solid #d6e2f5;
+        }
+
+        .choice-area .prompt {
+            font-weight: 500;
+            color: #1a3049;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .choice-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .choice-option {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 1rem;
+            background: white;
+            border-radius: 16px;
+            border: 2px solid #d6e2f5;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: 0.95rem;
+            color: #142c44;
+        }
+
+        .choice-option:hover {
+            border-color: #8aa9d4;
+            background: #fafcff;
+        }
+
+        .choice-option.selected {
+            border-color: #1a3f62;
+            background: #e6edf9;
+        }
+
+        .choice-option.correct {
+            border-color: #2a7a4b;
+            background: #e2f3ea;
+        }
+
+        .choice-option.wrong {
+            border-color: #b13e4b;
+            background: #fde8ea;
+        }
+
+        .choice-option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .choice-option .marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 24px;
+            border: 2px solid #b7c9df;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            color: #3b5b7c;
+        }
+
+        .choice-option.selected .marker {
+            border-color: #1a3f62;
+            background: #1a3f62;
+            color: white;
+        }
+
+        .choice-option.correct .marker {
+            border-color: #2a7a4b;
+            background: #2a7a4b;
+            color: white;
+        }
+
+        .choice-option.wrong .marker {
+            border-color: #b13e4b;
+            background: #b13e4b;
+            color: white;
+        }
+
+        .choice-option .option-text {
+            flex: 1;
+        }
+
+        .feedback {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.success {
+            background: #e2f3ea;
+            color: #1a5a3a;
+            border: 1px solid #b2d9c4;
+        }
+
+        .feedback.error {
+            background: #fde8ea;
+            color: #8f2d38;
+            border: 1px solid #f5c8cc;
+        }
+
+        .feedback.info {
+            background: #e3edfc;
+            color: #1a3f62;
+            border: 1px solid #c5d6ef;
+        }
+
+        .action-area {
+            margin-top: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #ffffff;
+            border: 1px solid #cad5e5;
+            padding: 0.6rem 1.4rem;
+            border-radius: 60px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1a3452;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.7);
+            letter-spacing: 0.2px;
+        }
+
+        .btn-primary {
+            background: #1a3f62;
+            border: 1px solid #1a3f62;
+            color: white;
+            box-shadow: 0 6px 12px -8px rgba(20, 50, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #123353;
+            border-color: #123353;
+            box-shadow: 0 8px 16px -8px #1a3f6240;
+            transform: scale(1.01);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #eef3fc;
+            border-color: #bdcde2;
+        }
+
+        .btn-secondary:hover {
+            background: #e2eaf7;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .reset-area {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px dashed #b7c9df;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #3b5b7c;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .reset-btn:hover {
+            background: #e7eefa;
+            border: 1px solid #a0b8d4;
+        }
+
+        .footnote-dialog {
+            font-size: 0.75rem;
+            color: #59748f;
+            margin-top: 0.6rem;
+            text-align: right;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 1.5rem; }
+            .action-area { flex-direction: column; align-items: stretch; }
+            .btn-group { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Кредитная ловушка</h1>
+        <div class="subhead">
+            <span>12 месяцев · заявка на кредит 4,2 млн ₽</span>
+            <span class="badge">Отчет ДДС за последние 6 месяцев</span>
+        </div>
+
+        <div class="report" id="reportBlock">
+            <h3>
+                <span>Движение денежных средств (факт)</span>
+                <span style="font-weight: 400; font-size:0.8rem; color:#3d5f7f;">тыс. ₽</span>
+            </h3>
+            <div class="report-grid">
+                <div class="item"><span class="label">Ср. остаток на счете</span><span class="value">1 240</span></div>
+                <div class="item"><span class="label">Ср. поступл. (выручка)</span><span class="value">2 860</span></div>
+                <div class="item"><span class="label">Ср. платежи (операц.)</span><span class="value">3 150</span></div>
+                <div class="item"><span class="label">Ср. платежи (налоги)</span><span class="value">620</span></div>
+                <div class="item"><span class="label">Ср. платежи (ФОТ)</span><span class="value">1 780</span></div>
+                <div class="item"><span class="label" style="font-weight: 500;">Чистый денежный поток (ср.)</span><span class="value negative">−690</span></div>
+            </div>
+            <div class="footnote">
+                Последние 3 месяца: чистый отток −780, −710, −640 тыс. ₽
+            </div>
+        </div>
+
+        <div class="dialog" id="dialogContainer">
+        </div>
+
+        <div class="choice-area" id="choiceArea">
+            <div class="prompt" id="choicePrompt">Как бухгалтер ответит директору?</div>
+            <div class="choice-options" id="choiceOptions"></div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div class="action-area">
+            <div class="btn-group">
+                <button class="btn btn-primary" id="stepBtn">Начать</button>
+                <button class="btn btn-secondary" id="resetBtn" style="border-color:#c0d2e8;">Сброс</button>
+            </div>
+            <div class="reset-area">
+                <button class="reset-btn" id="finalResetBtn">начать диалог сначала</button>
+            </div>
+        </div>
+        <div class="footnote-dialog">
+            выберите вариант ответа, затем нажмите «Далее»
+        </div>
+    </div>
+    <script>
+        (function() {
+            const STEPS = [
+                {
+                    speaker: 'ceo',
+                    text: `Доброе утро! Я решил взять кредит на <strong>12 месяцев</strong>, сумма — <strong>4 200 000 ₽</strong>. Банк дает предварительное одобрение. Мы расширим производство, я уверен, потянем.`,
+                    choices: [
+                        { text: 'Отлично, я подготовлю документы для банка.', correct: false },
+                        { text: 'Давайте посмотрим отчет ДДС, чтобы оценить наши возможности.', correct: true },
+                        { text: 'Кредит — это всегда хорошо, согласен.', correct: false }
+                    ],
+                    correctIndex: 1,
+                    explanation: 'Правильно! Прежде чем соглашаться, бухгалтер должен проанализировать отчет ДДС и оценить реальную ситуацию.'
+                },
+                {
+                    speaker: 'ceo',
+                    text: `Ну что, посмотрели? Я думаю, кредит нам точно по силам. Банк дает хорошую ставку.`,
+                    choices: [
+                        { text: 'Да, я вижу, что у нас есть свободные средства, можно брать.', correct: false },
+                        { text: 'Средний чистый денежный поток отрицательный — мы тратим больше, чем зарабатываем.', correct: true },
+                        { text: 'Ставка действительно хорошая, надо брать.', correct: false }
+                    ],
+                    correctIndex: 1,
+                    explanation: 'Верно! Отрицательный чистый денежный поток (минус 690 тыс. ₽) — главный сигнал, что кредит может быть опасен.'
+                },
+                {
+                    speaker: 'ceo',
+                    text: `Но это же сезонность! Летом будет рост, мы закроем кассовый разрыв. Банк дает ставку 16% — это примерно 560 тыс. переплаты за год.`,
+                    choices: [
+                        { text: 'Сезонность не отменяет ежемесячный платеж 380 тыс. — мы уйдем в минус 1 070 тыс. в месяц.', correct: true },
+                        { text: 'Да, летом все наладится, можно рискнуть.', correct: false },
+                        { text: 'Переплата небольшая, я согласен.', correct: false }
+                    ],
+                    correctIndex: 0,
+                    explanation: 'Правильно! Ежемесячный платеж по кредиту (380 тыс.) в сочетании с отрицательным потоком создает критический дефицит.'
+                },
+                {
+                    speaker: 'ceo',
+                    text: `Но мы же увеличим выручку! Новое оборудование даст +20% к продажам.`,
+                    choices: [
+                        { text: 'Да, +20% выручки решит все проблемы.', correct: false },
+                        { text: 'Даже при росте выручки на 20% дефицит сохранится — около 670 тыс. в месяц.', correct: true },
+                        { text: 'Нужно взять кредит и надеяться на лучшее.', correct: false }
+                    ],
+                    correctIndex: 1,
+                    explanation: 'Верно! Расчет показывает: −690 + 400 − 380 = −670 тыс. дефицит сохраняется, кредит не спасает.'
+                }
+            ];
+
+            let currentStep = -1;
+            let selectedChoice = -1;
+            let stepAnswered = false;
+
+            const dialogContainer = document.getElementById('dialogContainer');
+            const choiceArea = document.getElementById('choiceArea');
+            const choiceOptions = document.getElementById('choiceOptions');
+            const choicePrompt = document.getElementById('choicePrompt');
+            const feedbackEl = document.getElementById('feedback');
+            const stepBtn = document.getElementById('stepBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const finalResetBtn = document.getElementById('finalResetBtn');
+
+            function renderMessages() {
+                dialogContainer.innerHTML = '';
+                if (currentStep < 0) {
+                    const placeholder = document.createElement('div');
+                    placeholder.style.padding = '0.8rem 0 0.2rem 0';
+                    placeholder.style.color = '#59748f';
+                    placeholder.style.fontSize = '0.95rem';
+                    placeholder.style.fontWeight = '300';
+                    placeholder.style.textAlign = 'center';
+                    placeholder.style.letterSpacing = '0.2px';
+                    placeholder.innerHTML = 'Нажмите «Начать», чтобы начать диалог';
+                    dialogContainer.appendChild(placeholder);
+                    return;
+                }
+
+                for (let i = 0; i <= currentStep && i < STEPS.length; i++) {
+                    const step = STEPS[i];
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = `message ${step.speaker}`;
+
+                    const avatar = document.createElement('div');
+                    avatar.className = `avatar ${step.speaker === 'ceo' ? 'ceo' : 'accountant'}`;
+                    avatar.textContent = step.speaker === 'ceo' ? 'Директор' : 'Бухгалтер';
+
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+                    bubble.innerHTML = step.text;
+
+                    msgDiv.appendChild(avatar);
+                    msgDiv.appendChild(bubble);
+                    dialogContainer.appendChild(msgDiv);
+                }
+            }
+
+            function renderChoices() {
+                if (currentStep < 0 || currentStep >= STEPS.length) {
+                    choiceArea.style.display = 'none';
+                    return;
+                }
+
+                choiceArea.style.display = 'block';
+                const step = STEPS[currentStep];
+                choicePrompt.textContent = `Как бухгалтер ответит директору? (шаг ${currentStep + 1}/${STEPS.length})`;
+
+                choiceOptions.innerHTML = '';
+                step.choices.forEach((choice, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'choice-option';
+                    if (stepAnswered) {
+                        div.classList.add('disabled');
+                        if (index === step.correctIndex) {
+                            div.classList.add('correct');
+                        } else if (index === selectedChoice && index !== step.correctIndex) {
+                            div.classList.add('wrong');
+                        } else if (index === selectedChoice) {
+                            div.classList.add('selected');
+                        }
+                    } else if (selectedChoice === index) {
+                        div.classList.add('selected');
+                    }
+
+                    const marker = document.createElement('span');
+                    marker.className = 'marker';
+                    if (stepAnswered) {
+                        if (index === step.correctIndex) {
+                            marker.textContent = '✓';
+                        } else if (index === selectedChoice && index !== step.correctIndex) {
+                            marker.textContent = '✗';
+                        } else {
+                            marker.textContent = String.fromCharCode(65 + index);
+                        }
+                    } else {
+                        marker.textContent = String.fromCharCode(65 + index);
+                    }
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'option-text';
+                    textSpan.textContent = choice.text;
+
+                    div.appendChild(marker);
+                    div.appendChild(textSpan);
+
+                    if (!stepAnswered) {
+                        div.addEventListener('click', function() {
+                            if (stepAnswered) return;
+                            selectedChoice = index;
+                            stepAnswered = true;
+                            renderChoices();
+                        });
+                    }
+
+                    choiceOptions.appendChild(div);
+                });
+
+                if (stepAnswered) {
+                    const isCorrect = selectedChoice === step.correctIndex;
+                    feedbackEl.className = `feedback show ${isCorrect ? 'success' : 'error'}`;
+                    feedbackEl.innerHTML = isCorrect 
+                        ? `✅ ${step.explanation}`
+                        : `❌ Не совсем. ${step.explanation}`;
+                    stepBtn.disabled = false;
+                    if (currentStep >= STEPS.length - 1) {
+                        stepBtn.textContent = 'Завершить';
+                    } else {
+                        stepBtn.textContent = 'Далее →';
+                    }
+                } else {
+                    feedbackEl.className = 'feedback';
+                    feedbackEl.innerHTML = '';
+                    stepBtn.disabled = true;
+                    stepBtn.textContent = 'Выберите ответ';
+                }
+            }
+
+            function goToNextStep() {
+                if (currentStep < 0) {
+                    currentStep = 0;
+                    selectedChoice = -1;
+                    stepAnswered = false;
+                    renderMessages();
+                    renderChoices();
+                    return;
+                }
+
+                if (!stepAnswered) {
+                    return;
+                }
+
+                if (currentStep >= STEPS.length - 1) {
+                    stepBtn.disabled = true;
+                    stepBtn.textContent = '✅ Завершено';
+                    return;
+                }
+
+                currentStep++;
+                selectedChoice = -1;
+                stepAnswered = false;
+                renderMessages();
+                renderChoices();
+            }
+
+            function resetDialog() {
+                currentStep = -1;
+                selectedChoice = -1;
+                stepAnswered = false;
+                renderMessages();
+                renderChoices();
+                stepBtn.disabled = false;
+                stepBtn.textContent = 'Начать';
+                feedbackEl.className = 'feedback';
+                feedbackEl.innerHTML = '';
+                choiceArea.style.display = 'none';
+            }
+
+            function fullReset() {
+                resetDialog();
+            }
+
+            function init() {
+                resetDialog();
+                stepBtn.addEventListener('click', goToNextStep);
+                resetBtn.addEventListener('click', resetDialog);
+                finalResetBtn.addEventListener('click', fullReset);
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
